@@ -8,7 +8,9 @@ problem = ("카페에서 아메리카노는 4,500원, 케이크는 6,000원이�
 # ↑ 괄호 ( ) 로 감싸면 긴 글자를 두 줄로 나눠 쓸 수 있어요 (정답: 30000 × 0.9 ÷ 4 = 6,750원)
 
 print("[답만 바로]")
-print(llm.invoke(problem + " 숫자 하나로만 답해.").content)         # ① 틀리기 쉬워요
+answer = llm.invoke(problem + " 숫자 하나로만 답해.")          # ① 답만 바로 — 틀리기 쉬워요
+print(answer.content)
 print()
 print("[단계별로]")
-print(llm.invoke(problem + " 계산 과정을 단계별로 짧게 쓰고, 마지막 줄에 '정답: ○○원' 으로 써 줘.").content)   # ②
+answer = llm.invoke(problem + " 계산 과정을 단계별로 짧게 쓰고, 마지막 줄에 '정답: ○○원' 으로 써 줘.")   # ② 과정을 쓰게 해요
+print(answer.content)

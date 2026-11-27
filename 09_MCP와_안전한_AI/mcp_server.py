@@ -8,8 +8,9 @@ from datetime import date                     # 날짜 도구
 from mcp.server import MCPServer              # MCP 서버를 쉽게 만드는 도구
 
 server = MCPServer("memo-server")             # ① 서버 이름
-MEMO_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memos.txt")   # 메모를 저장할 파일
-# ↑ __file__ = 이 파일의 경로 → 그 폴더 안의 memos.txt (어느 폴더에서 켜도 같은 파일을 써요)
+HERE = os.path.dirname(os.path.abspath(__file__))   # 이 파일(mcp_server.py)이 있는 폴더 (__file__ = 이 파일의 경로)
+MEMO_FILE = os.path.join(HERE, "memos.txt")   # 그 폴더 안의 memos.txt 에 메모를 저장해요
+# ↑ 이렇게 하면 터미널이 어느 폴더에 있든 늘 같은 파일을 써요
 
 
 def read_memos():

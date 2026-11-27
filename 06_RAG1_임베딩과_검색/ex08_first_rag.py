@@ -36,6 +36,11 @@ def ask(question):
     return chain.invoke({"context": context, "question": question})   # ③ 답하기
 
 
-for question in ["돈 돌려받으려면 언제까지 신청해야 해?", "2만 원어치 사면 배송비 있어?", "매장은 어디에 있어?"]:
+questions = [                                      # 시험할 질문 3개 (세 번째는 자료에 없는 질문)
+    "돈 돌려받으려면 언제까지 신청해야 해?",
+    "2만 원어치 사면 배송비 있어?",
+    "매장은 어디에 있어?",
+]
+for question in questions:
     print("질문:", question)
     print("답:", ask(question))                       # 세 번째는 자료에 없어서 "없어요" 가 맞아요

@@ -26,4 +26,6 @@ raw = ("안녕하세요, 김민지입니다. 환불 요청드려요. 연락처�
 safe = mask(raw)                              # 가린 글
 print("원래 글:", raw)
 print("가린 글:", safe)
-print("AI 요약:", get_llm(temperature=0).invoke("고객 문의를 한 문장으로 요약해: " + safe).content)   # ③
+llm = get_llm(temperature=0)                  # 요약은 정답이 있는 일이라 온도 0
+answer = llm.invoke("고객 문의를 한 문장으로 요약해: " + safe)   # ③ 가린 글(safe)만 AI 에게 보내요
+print("AI 요약:", answer.content)

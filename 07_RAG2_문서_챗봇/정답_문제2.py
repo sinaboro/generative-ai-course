@@ -31,7 +31,12 @@ template = ChatPromptTemplate.from_template("""너는 새싹 도서관 안내 �
 {question}""")
 chain = template | get_llm(temperature=0) | StrOutputParser()
 
-for question in ["새 책은 며칠 빌릴 수 있어?", "월요일에 가도 돼?", "도서관에 주차할 수 있어?"]:
+questions = [                                      # 물어볼 질문 3개 (세 번째는 안내문에 없는 질문)
+    "새 책은 며칠 빌릴 수 있어?",
+    "월요일에 가도 돼?",
+    "도서관에 주차할 수 있어?",
+]
+for question in questions:
     found = store.similarity_search(question, k=2)              # ⑤ 비슷한 조각 2개
     print("질문:", question)
     print("답:", chain.invoke({"context": make_context(found), "question": question}))

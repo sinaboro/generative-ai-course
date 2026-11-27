@@ -73,7 +73,12 @@ graph.add_edge("other", END)
 app = graph.compile()
 save_graph(app, "ex06_graph.png")             # 갈림길 그림 → images/ex06_graph.png
 
-for question in ["어제 산 신발 환불하고 싶어요", "주문한 책이 아직 안 왔어요", "매장 영업시간이 언제예요?"]:
+questions = [                                      # 환불 · 배송 · 기타 문의 하나씩
+    "어제 산 신발 환불하고 싶어요",
+    "주문한 책이 아직 안 왔어요",
+    "매장 영업시간이 언제예요?",
+]
+for question in questions:
     result = app.invoke({"question": question})   # 처음 메모장에는 question 만
     print("[" + result["category"] + "]", question)
     print("   →", result["answer"])

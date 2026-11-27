@@ -29,7 +29,12 @@ template = ChatPromptTemplate.from_template("""너는 학교 도서관 안내 �
 {question}""")
 chain = template | get_llm(temperature=0) | StrOutputParser()
 
-for question in ["책 몇 권까지 빌릴 수 있어?", "토요일 저녁에 가도 돼?", "도서관에서 음식 먹어도 돼?"]:
+questions = [                                      # 물어볼 질문 3개
+    "책 몇 권까지 빌릴 수 있어?",
+    "토요일 저녁에 가도 돼?",
+    "도서관에서 음식 먹어도 돼?",
+]
+for question in questions:
     context = ""                                      # ③ 찾은 자료를 이어 붙일 글
     for doc in retriever.invoke(question):            # 검색 → Document 2개
         context = context + "- " + doc.page_content + "\n"

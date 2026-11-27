@@ -8,4 +8,6 @@ question = "새싹전자 제품은 산 지 며칠 안에 환불할 수 있어?"
 print("① 그냥 물어보기:", llm.invoke(question).content)        # 가상의 회사라 AI 는 몰라요
 
 note = "새싹전자 환불 규정: 제품을 산 날부터 14일 안에, 포장을 뜯지 않았다면 환불할 수 있어요."
-print("② 자료와 함께:", llm.invoke("다음 자료를 보고 답해.\n자료: " + note + "\n질문: " + question).content)
+prompt = "다음 자료를 보고 답해.\n자료: " + note + "\n질문: " + question   # 자료를 질문 앞에 붙여요 (\n = 줄바꿈)
+answer = llm.invoke(prompt)                   # 자료가 든 질문을 보내요
+print("② 자료와 함께:", answer.content)        # 이번에는 규정대로 답해요

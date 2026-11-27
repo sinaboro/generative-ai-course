@@ -20,7 +20,12 @@ agent = create_agent(                         # ②
 )
 config = {"configurable": {"thread_id": "me"}}   # 늘 같은 대화방
 
-for text in ["오늘 날짜가 며칠이야?", "'금요일 3시 팀 회의' 를 메모해 줘.", "지금까지 메모를 모두 보여 줘."]:
+questions = [                                      # today · add_memo · list_memos 를 쓰게 될 질문 3개
+    "오늘 날짜가 며칠이야?",
+    "'금요일 3시 팀 회의' 를 메모해 줘.",
+    "지금까지 메모를 모두 보여 줘.",
+]
+for text in questions:
     result = agent.invoke({"messages": [{"role": "user", "content": text}]}, config)
     new_messages = []                         # ③ 이번 질문부터 생긴 메시지만 모아요
     for message in result["messages"]:        # 앞 대화까지 모두 들어 있어서

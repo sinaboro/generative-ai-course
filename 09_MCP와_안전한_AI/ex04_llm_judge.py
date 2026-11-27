@@ -33,8 +33,9 @@ for question, reference, answer, keyword in cases:   # ② 네 칸을 네 변수
         keyword_result = "O"
     else:
         keyword_result = "X"
-    grade = judge.invoke("질문: " + question + "\n모범 답안: " + reference + "\n챗봇 답: " + answer +
-                         "\n챗봇 답이 모범 답안과 뜻이 같은지 채점해.")   # AI 채점 → Grade 객체
+    prompt = ("질문: " + question + "\n모범 답안: " + reference + "\n챗봇 답: " + answer +
+              "\n챗봇 답이 모범 답안과 뜻이 같은지 채점해.")   # 채점에 필요한 세 가지를 한 글로 (\n = 줄바꿈)
+    grade = judge.invoke(prompt)              # AI 채점 → Grade 객체 (grade.correct · grade.reason)
     if grade.correct:
         judge_result = "O"
     else:

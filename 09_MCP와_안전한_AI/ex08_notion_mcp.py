@@ -56,8 +56,11 @@ agent = create_agent(
     system_prompt="너는 내 노션을 도와주는 비서야. 페이지는 API-post-search 로 찾고, "
                   "내용은 API-retrieve-page-markdown 으로 읽어. 한국어로 짧게 답해.",
 )
-for text in ["노션의 '생성형 AI 실습 노트' 페이지를 찾아서 내용을 세 줄로 요약해 줘.",
-             "노션의 '생성형 AI 실습 노트' 페이지 맨 아래에 '오늘 MCP 로 노션 연동 실습 완료!' 라는 문단을 한 줄 덧붙여 줘."]:
+tasks = [                                     # 에이전트에게 맡길 일 두 가지: ① 읽고 요약 ② 글 덧붙이기
+    "노션의 '생성형 AI 실습 노트' 페이지를 찾아서 내용을 세 줄로 요약해 줘.",
+    "노션의 '생성형 AI 실습 노트' 페이지 맨 아래에 '오늘 MCP 로 노션 연동 실습 완료!' 라는 문단을 한 줄 덧붙여 줘.",
+]
+for text in tasks:
     result = agent.invoke({"messages": [{"role": "user", "content": text}]})   # 기억이 없어서 요청마다 페이지 이름을 다 적어요
     show_steps(result["messages"])            # 🙋 → 🤖 도구 부탁 → 🔧 결과 → 🤖 답
     print("-" * 40)
