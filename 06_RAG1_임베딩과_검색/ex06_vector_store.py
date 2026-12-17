@@ -8,7 +8,7 @@ from faq_data import FAQ                              # 안내문 목록
 
 store = InMemoryVectorStore.from_texts(FAQ, get_embeddings())  # ① 글 목록을 숫자로 바꿔 저장
 
-for query in ["돈을 돌려받고 싶어요", "고장 나면 공짜로 고쳐 주나요?"]:
+for query in ["돈을 돌려받고 싶어요", "고장 나면 공짜로 고쳐 주나요?"]:  # 시험할 질문 2개
     print("질문:", query)
     results = store.similarity_search_with_score(query, k=2)   # ② 가장 비슷한 2개 찾기
     for doc, score in results:                                 # (문서, 점수) 짝을 하나씩

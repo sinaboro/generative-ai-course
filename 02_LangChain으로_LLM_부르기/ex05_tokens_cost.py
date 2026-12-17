@@ -5,7 +5,7 @@ from common import get_llm                    # AI 를 만드는 함수
 PRICE_IN = 0.15     # ① 보낸 토큰 100만 개당 가격 ($, openai/gpt-4o-mini 기준)
 PRICE_OUT = 0.60    #    받은 토큰 100만 개당 가격 ($)
 
-llm = get_llm()
+llm = get_llm()                               # AI 준비 (기본 설정)
 answer = llm.invoke("토큰이 무엇인지 세 문장으로 설명해 줘.")   # ② 질문 보내기
 
 usage = answer.usage_metadata                 # ③ 이번에 쓴 토큰 수가 들어 있어요

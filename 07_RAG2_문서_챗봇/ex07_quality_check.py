@@ -3,7 +3,7 @@
 #       → ③ 꼭 들어갈 말이 답에 있으면 O, 없으면 X → ④ 맞힌 개수 / 전체
 from doc_tools import ask, load_store                    # 문서 챗봇 함수 · 저장소 불러오기
 
-store = load_store()
+store = load_store()                          # ex04 가 만든 저장소 불러오기
 tests = [                                     # ① [질문, 답에 꼭 들어 있어야 할 말]
     ["연차는 1년에 며칠 받아?", "15"],
     ["출장 가서 밥값은 하루에 얼마까지 돼?", "3만"],
@@ -17,12 +17,12 @@ tests = [                                     # ① [질문, 답에 꼭 들어 �
 
 passed = 0                                    # 맞힌 개수
 for question, must_have in tests:             # ② [질문, 꼭 들어갈 말] 을 두 변수로
-    answer, pages = ask(store, question)
+    answer, pages = ask(store, question)      # 답과 찾아본 쪽 목록을 함께 받기
     if must_have in answer:                   # ③ 꼭 들어갈 말이 답 안에 있으면
-        result = "O"
-        passed = passed + 1
+        result = "O"                          # 맞힘
+        passed = passed + 1                   # 맞힌 개수 1 늘리기
     else:
-        result = "X"
+        result = "X"                          # 틀림
     print(result, question, "→", answer.replace("\n", " "))   # 줄 바꿈을 빈칸으로 바꿔 한 줄로
 
 print("점수:", passed, "/", len(tests))       # ④

@@ -10,13 +10,13 @@ def keyword_search(query):
     for sentence in FAQ:                   # 안내문을 하나씩
         for word in query.split():         # 질문을 빈칸으로 잘라 낱말마다
             if word in sentence:           # 그 낱말이 문장 안에 있으면
-                found.append(sentence)
+                found.append(sentence)     # 찾은 목록에 넣고
                 break                      # 같은 문장을 두 번 넣지 않게 멈춰요
     return found
 
 
 for query in ["환불", "돈을 돌려받고 싶어요", "물건이 언제 와요?"]:   # 시험할 질문 3개
-    results = keyword_search(query)
+    results = keyword_search(query)        # 낱말로 찾기
     print("질문:", query, "→ 찾은 문장", len(results), "개")
-    for sentence in results:
+    for sentence in results:               # 찾은 문장을 하나씩 출력
         print("   ", sentence)

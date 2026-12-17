@@ -11,7 +11,7 @@ from langgraph.graph import END, START, StateGraph   # 그래프 도구
 from common import get_llm                    # AI 를 만드는 함수
 from graph_image import save_graph            # 그래프 그림 저장 도우미
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 요약 · 번역이 흔들리지 않게 온도 0
 
 
 class State(TypedDict):
@@ -32,10 +32,10 @@ def translate(state: State):                  # 노드 2: 번역 (노드 1 이 �
 
 graph = StateGraph(State)                     # 설계도
 graph.add_node("summarize", summarize)        # 노드 등록
-graph.add_node("translate", translate)
+graph.add_node("translate", translate)        # 노드 등록
 graph.add_edge(START, "summarize")            # 순서: 시작 → 요약 → 번역 → 끝
-graph.add_edge("summarize", "translate")
-graph.add_edge("translate", END)
+graph.add_edge("summarize", "translate")      # 요약 → 번역
+graph.add_edge("translate", END)              # 번역 → 끝
 app = graph.compile()                         # 완성
 save_graph(app, "ex05_graph.png")             # 노드 흐름 그림 → images/ex05_graph.png
 

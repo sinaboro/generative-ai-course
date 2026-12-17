@@ -4,7 +4,7 @@
 from common import get_llm                    # AI 를 만드는 함수
 from my_tools import calculator, exchange_rate   # 계산기 · 환율 도구
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 도구 고르기가 흔들리지 않게 온도 0
 llm_with_tools = llm.bind_tools([calculator, exchange_rate])   # ⭐ ① 쓸 수 있는 도구 목록 알려 주기
 
 questions = [                                      # 계산 · 환율 · 인사 — 도구가 필요한 질문과 필요 없는 질문
@@ -12,7 +12,7 @@ questions = [                                      # 계산 · 환율 · 인사 
     "1달러는 몇 원이야?",
     "안녕? 반가워!",
 ]
-for question in questions:
+for question in questions:                    # 질문을 하나씩
     answer = llm_with_tools.invoke(question)      # ② 질문
     print("질문:", question)
     print("   도구 부탁:", answer.tool_calls)        # ③ AI 가 부탁한 도구 (없으면 빈 목록)

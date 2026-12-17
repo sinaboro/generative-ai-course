@@ -26,7 +26,7 @@ while answer.tool_calls:                      # ⭐ ③ AI 가 도구를 부탁�
         print(turn, "번째 | 도구:", call["name"], call["args"], "→", result)
         messages.append(ToolMessage(content=result, tool_call_id=call["id"]))   # 결과를 대화에 붙여요
     answer = llm_with_tools.invoke(messages)  # 결과를 보고 AI 가 다시 생각해요
-    messages.append(answer)
-    turn = turn + 1
+    messages.append(answer)                   # 새 답(또는 부탁)도 대화에 붙여요
+    turn = turn + 1                           # 반복 횟수 1 늘리기
 
 print("최종 답:", answer.content)             # ④ 더 부탁하지 않으면 최종 답

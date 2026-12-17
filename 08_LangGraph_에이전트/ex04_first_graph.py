@@ -28,7 +28,7 @@ def cheer(state: State):          #    앞 노드가 쓴 message 뒤에 응원�
 
 graph = StateGraph(State)         # 그래프 설계도 만들기
 graph.add_node("greet", greet)    # 노드 등록: 이름, 함수
-graph.add_node("cheer", cheer)
+graph.add_node("cheer", cheer)    # 노드 등록: 두 번째
 graph.add_edge(START, "greet")    # ③ 엣지 = 순서. 시작 → greet
 graph.add_edge("greet", "cheer")  # greet → cheer
 graph.add_edge("cheer", END)      # cheer → 끝

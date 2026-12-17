@@ -14,19 +14,19 @@ my_messages = ["안녕!", "나는 축구를 좋아해.", "어제 경기 봤어?"
 KEEP = 4                                      # 최근 메시지 4개(2번 주고받기)만 보낼 거예요
 
 for limit_on in [False, True]:                # 한 번은 그냥, 한 번은 제한해서
-    if limit_on:
+    if limit_on:                              # 제목 줄만 다르게 출력
         print("=== 최근", KEEP, "개만 보내기 ===")
     else:
         print("=== 전부 보내기 ===")
     history = []                              # 주고받은 말 (system 은 따로 둬요)
     turn = 0                                  # 몇 번째 질문인지 세는 변수
-    for my_text in my_messages:
-        turn = turn + 1
+    for my_text in my_messages:               # 6개의 말을 차례로
+        turn = turn + 1                       # 질문 번호 1 늘리기
         history.append(HumanMessage(my_text)) # 내 말을 기록에
-        if limit_on:
+        if limit_on:                          # 보낼 목록을 정해요
             send = [system] + history[-KEEP:]   # 맨 뒤에서 KEEP 개만 잘라서 (음수 번호 = 뒤에서부터)
         else:
             send = [system] + history           # 기록 전부
-        answer = llm.invoke(send)
+        answer = llm.invoke(send)             # 정한 목록만 보내요
         history.append(AIMessage(answer.content))   # 기록에는 늘 전부 저장해요
         print(turn, "번째 질문 → 보낸 토큰:", answer.usage_metadata["input_tokens"])

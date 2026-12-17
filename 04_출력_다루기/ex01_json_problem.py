@@ -5,7 +5,7 @@ import json                                   # JSON 글자를 Python 사전으�
 
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 늘 같은 답이 나오게 온도 0
 question = "영화 '기생충' 의 정보를 JSON 으로 알려 줘. 키는 title, year, director."
 text = llm.invoke(question).content           # ① AI 의 답 (그냥 글자예요)
 print("AI 의 답 ↓")

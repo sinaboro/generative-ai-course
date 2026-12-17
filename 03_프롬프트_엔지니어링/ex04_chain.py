@@ -12,6 +12,6 @@ template = ChatPromptTemplate.from_template("{topic} 을(를) 초보자에게 �
 chain = template | get_llm(temperature=0) | StrOutputParser()   # 왼쪽 결과가 오른쪽으로 흘러가요
 
 topics = ["토큰", "프롬프트", "환각"]          # 설명받을 낱말들
-for topic in topics:
+for topic in topics:                                        # 주제마다 같은 체인을 다시 써요
     answer = chain.invoke({"topic": topic})     # 빈칸 값만 넣으면 끝까지 한 번에
     print(topic, ":", answer)                   # answer 는 이미 글자예요 (.content 필요 없음)

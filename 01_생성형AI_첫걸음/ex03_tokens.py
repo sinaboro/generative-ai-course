@@ -5,7 +5,7 @@ import tiktoken                                    # OpenAI 가 만든 토큰 �
 tokenizer = tiktoken.get_encoding("o200k_base")    # ① GPT 계열 모델이 쓰는 토큰 사전
 
 texts = ["Hello, world!", "안녕하세요, 반가워요!", "ChatGPT"]   # 비교해 볼 글 3개
-for text in texts:
+for text in texts:                                 # 글을 하나씩 꺼내서
     token_numbers = tokenizer.encode(text)         # ② 글 → 토큰 번호 목록
     print(text, "→ 글자", len(text), "개, 토큰", len(token_numbers), "개")
 

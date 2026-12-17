@@ -3,9 +3,9 @@
 #       → ③ similarity(기준, 비교) 점수 출력 (1 에 가까울수록 뜻이 비슷)
 from common import get_embeddings, similarity          # 임베딩 모델 · 유사도 계산 함수
 
-embeddings = get_embeddings()
+embeddings = get_embeddings()                          # 글 → 숫자 목록으로 바꾸는 모델
 base = "강아지가 공원에서 뛰어놀아요."                 # 기준 문장
-others = [
+others = [                                             # 기준과 비교할 문장 4개
     "개가 잔디밭에서 신나게 달려요.",                  # 낱말은 다르지만 뜻이 비슷
     "고양이가 소파에서 잠을 자요.",                    # 동물 이야기지만 하는 일이 다름
     "오늘 주식 시장이 크게 떨어졌어요.",                # 전혀 다른 이야기

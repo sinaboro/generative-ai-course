@@ -8,10 +8,10 @@ from common import get_embeddings                     # 임베딩 모델
 from faq_data import FAQ                              # 안내문 목록
 
 docs = []                                             # Document 를 모을 목록
-for line in FAQ:
+for line in FAQ:                                      # 안내문 한 줄씩 (예: "환불: 제품을 …")
     category, text = line.split(": ", 1)              # 첫 ": " 에서 한 번만 잘라 "환불" 과 "제품을 …" 으로
     doc = Document(page_content=text, metadata={"category": category})   # ① 글 + 꼬리표
-    docs.append(doc)
+    docs.append(doc)                                  # 목록에 모으기
 print("첫 번째 문서:", docs[0])
 
 store = InMemoryVectorStore.from_documents(docs, get_embeddings())   # ② Document 목록을 저장

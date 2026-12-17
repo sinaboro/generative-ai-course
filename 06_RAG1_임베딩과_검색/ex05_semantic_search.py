@@ -7,12 +7,12 @@
 from common import get_embeddings, similarity          # 임베딩 모델 · 유사도 계산
 from faq_data import FAQ                              # 고객센터 안내문 목록
 
-embeddings = get_embeddings()
+embeddings = get_embeddings()                         # 글 → 숫자 목록으로 바꾸는 모델
 faq_vectors = embeddings.embed_documents(FAQ)         # ① 안내문 전부를 미리 숫자로 (한 번만)
 
-for query in ["돈을 돌려받고 싶어요", "물건이 언제 와요?"]:
+for query in ["돈을 돌려받고 싶어요", "물건이 언제 와요?"]:  # 시험할 질문 2개
     query_vector = embeddings.embed_query(query)      # ② 질문도 숫자로
-    results = []
+    results = []                                      # [점수, 문장] 을 모을 목록
     for i in range(len(FAQ)):                         # ③ 안내문마다 비슷한 정도 계산
         score = similarity(query_vector, faq_vectors[i])   # i 번째 안내문과 질문의 점수
         results.append([score, FAQ[i]])               # [점수, 문장] 을 모아요

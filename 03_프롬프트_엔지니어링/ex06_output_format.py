@@ -2,7 +2,7 @@
 # 흐름: 같은 주제 뒤에 "어떤 모양으로 답해" 만 바꿔 붙여서 세 번 물어보기
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 모양을 잘 지키게 온도 0
 topic = "초보자를 위한 파이썬 공부 순서"        # 세 번 다 같은 주제
 
 print("[번호 목록]")

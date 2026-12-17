@@ -10,7 +10,7 @@ from common import get_llm                    # AI 를 만드는 함수
 from graph_image import save_graph            # 그래프 그림 저장 도우미
 from my_tools import calculator, search_faq, show_steps   # 계산기 · 안내문 검색 · 과정 보기
 
-agent = create_agent(
+agent = create_agent(                         # 그래프를 직접 짜지 않고 한 번에
     get_llm(temperature=0),                   # 생각할 AI
     tools=[search_faq, calculator],           # 안내문 검색(RAG) + 계산기
     system_prompt="너는 새싹전자 고객센터 상담원이야. 규정은 search_faq 로 찾고, 계산은 calculator 로 해. "
@@ -20,4 +20,4 @@ save_graph(agent, "ex08_graph.png")           # create_agent 가 만든 그래�
 
 question = "2만 5천 원어치 사면 배송비까지 모두 얼마예요?"
 result = agent.invoke({"messages": [{"role": "user", "content": question}]})   # 사전 모양으로도 메시지를 줄 수 있어요
-show_steps(result["messages"])
+show_steps(result["messages"])                # 생각 → 도구 → 결과 → 답 보여 주기

@@ -28,11 +28,11 @@ template = ChatPromptTemplate.from_template("""너는 새싹전자 고객센터 
 chain = template | get_llm(temperature=0) | StrOutputParser()  # 틀 → AI → 글자
 
 
-def ask(question):
+def ask(question):                                    # 질문 → 검색 → 자료와 함께 답하기
     found = retriever.invoke(question)                # ① 검색 → Document 2개
     context = ""                                      # 자료를 모을 글
     for doc in found:                                 # ② 찾은 문서를 한 덩어리 글로
-        context = context + "- " + doc.page_content + "\n"
+        context = context + "- " + doc.page_content + "\n"  # "- 글" 모양으로 이어 붙이기
     return chain.invoke({"context": context, "question": question})   # ③ 답하기
 
 
@@ -41,6 +41,6 @@ questions = [                                      # 시험할 질문 3개 (세 
     "2만 원어치 사면 배송비 있어?",
     "매장은 어디에 있어?",
 ]
-for question in questions:
+for question in questions:                            # 질문을 하나씩 물어봐요
     print("질문:", question)
     print("답:", ask(question))                       # 세 번째는 자료에 없어서 "없어요" 가 맞아요

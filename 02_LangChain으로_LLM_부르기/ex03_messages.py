@@ -11,7 +11,7 @@ from common import get_llm                   # AI 를 만드는 함수
 llm = get_llm(temperature=0)                 # 늘 같은 답이 나오게
 
 # ① 대화 기록을 목록에 차례로 담아요
-history = [
+history = [                                  # 대화 기록 목록 (규칙 → 질문 순서로)
     SystemMessage("너는 짧게 답하는 여행 도우미야. 두 문장 이내로 답해."),   # 규칙
     HumanMessage("부산에서 꼭 가 볼 곳 하나만 추천해 줘."),                # 첫 질문
 ]

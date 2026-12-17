@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, SystemMessage   # 사람 · �
 
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm(temperature=0.3)
+llm = get_llm(temperature=0.3)                                    # 조금만 다양하게 (0.3)
 question = HumanMessage("파이썬에서 리스트가 뭐야?")              # 두 번 다 같은 질문
 
 teacher = SystemMessage("너는 초등학생을 가르치는 친절한 선생님이야. 쉬운 비유를 하나 들고, 3문장 이내로 답해.")

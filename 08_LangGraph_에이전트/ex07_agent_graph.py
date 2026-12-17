@@ -14,7 +14,7 @@ from common import get_llm                    # AI 를 만드는 함수
 from graph_image import save_graph            # 그래프 그림 저장 도우미
 from my_tools import calculator, exchange_rate, show_steps   # 도구 · 과정 보여 주기
 
-tools = [calculator, exchange_rate]
+tools = [calculator, exchange_rate]           # 에이전트가 쓸 도구 목록
 llm_with_tools = get_llm(temperature=0).bind_tools(tools)   # 도구 목록을 아는 AI
 
 
@@ -24,12 +24,12 @@ def agent(state: MessagesState):              # AI 가 생각하는 노드
 
 
 graph = StateGraph(MessagesState)             # 상태 = 대화 메시지 목록
-graph.add_node("agent", agent)
+graph.add_node("agent", agent)                # AI 가 생각하는 노드
 graph.add_node("tools", ToolNode(tools))      # ⭐ 도구를 실제로 실행해 주는 노드 (ex03 의 for 문)
-graph.add_edge(START, "agent")
+graph.add_edge(START, "agent")                # 시작하면 agent 부터
 graph.add_conditional_edges("agent", tools_condition)   # ⭐ 도구 부탁이 있으면 tools 로, 없으면 끝
 graph.add_edge("tools", "agent")              # 도구 결과를 들고 다시 agent 로 (반복)
-app = graph.compile()
+app = graph.compile()                         # 완성
 
 print(app.get_graph().draw_mermaid())         # 그래프 모양을 글자로
 save_graph(app, "ex07_graph.png")             # 같은 모양을 그림으로 → images/ex07_graph.png

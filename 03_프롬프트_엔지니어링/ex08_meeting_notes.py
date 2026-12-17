@@ -16,7 +16,7 @@ template = ChatPromptTemplate.from_messages([   # ① (누가, 내용) 짝의 �
 chain = template | get_llm(temperature=0) | StrOutputParser()   # ② 체인
 
 
-def summarize_meeting(text):
+def summarize_meeting(text):                    # 회의 글 → 정리된 글 (함수로 만들어 다시 쓰기)
     """회의 내용을 받아 정해진 형식으로 정리해요."""
     return chain.invoke({"text": text})         # ③ 빈칸 {text} 에 회의 내용을 넣어 실행
 

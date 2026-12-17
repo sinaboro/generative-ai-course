@@ -7,13 +7,13 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage   # �
 
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm()
+llm = get_llm()                               # AI 준비
 history = [SystemMessage("너는 여행 계획을 도와주는 친절한 도우미야. 세 문장 이내로 답해.")]
 print("여행 도우미 챗봇이에요. 끝내려면 '끝' 을 입력하세요.")
 
 while True:                                   # '끝' 을 입력할 때까지 계속 반복
     my_text = input("나: ")                   # ① 키보드로 내 말 입력받기
-    if my_text == "끝":
+    if my_text == "끝":                       # "끝" 을 입력하면 반복을 멈춰요
         print("챗봇을 끝낼게요. 즐거운 여행 되세요!")
         break                                 # 반복을 멈춰요
     history.append(HumanMessage(my_text))     # ② 내 말을 기록에

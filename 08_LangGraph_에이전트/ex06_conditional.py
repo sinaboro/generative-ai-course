@@ -16,7 +16,7 @@ from pydantic import BaseModel                # 분류 결과 모양
 from common import get_llm                    # AI 를 만드는 함수
 from graph_image import save_graph            # 그래프 그림 저장 도우미
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 분류가 흔들리지 않게 온도 0
 
 
 class Category(BaseModel):                    # 분류 결과 양식 (Part 04 의 구조화 출력)
@@ -34,7 +34,7 @@ class State(TypedDict):                       # 메모장 칸
 
 def classify(state: State):                   # 노드: 분류하기
     result = classifier.invoke("고객 문의를 분류해: " + state["question"])
-    return {"category": result.category}
+    return {"category": result.category}      # category 칸만 채워요
 
 
 def refund(state: State):                     # 노드: 환불 담당
@@ -50,16 +50,16 @@ def other(state: State):                      # 노드: 그 밖의 문의는 AI 
     return {"answer": "상담원: " + answer.content}
 
 
-def route(state: State):
+def route(state: State):                      # 갈림길: 다음 노드 이름을 정해요
     """분류 결과를 보고 다음에 갈 노드 이름을 돌려줘요 (갈림길 표지판)."""
-    if state["category"] == "환불":
+    if state["category"] == "환불":           # 환불이면 refund 노드로
         return "refund"
-    if state["category"] == "배송":
+    if state["category"] == "배송":           # 배송이면 delivery 노드로
         return "delivery"
     return "other"                            # 나머지는 모두 other 로
 
 
-graph = StateGraph(State)
+graph = StateGraph(State)                     # 설계도
 graph.add_node("classify", classify)          # 노드 4개 등록
 graph.add_node("refund", refund)
 graph.add_node("delivery", delivery)
@@ -70,7 +70,7 @@ graph.add_conditional_edges("classify", route,   # ⭐ classify 다음은 route 
 graph.add_edge("refund", END)                 # 담당 노드는 모두 끝으로
 graph.add_edge("delivery", END)
 graph.add_edge("other", END)
-app = graph.compile()
+app = graph.compile()                         # 완성
 save_graph(app, "ex06_graph.png")             # 갈림길 그림 → images/ex06_graph.png
 
 questions = [                                      # 환불 · 배송 · 기타 문의 하나씩
@@ -78,7 +78,7 @@ questions = [                                      # 환불 · 배송 · 기타 
     "주문한 책이 아직 안 왔어요",
     "매장 영업시간이 언제예요?",
 ]
-for question in questions:
+for question in questions:                    # 문의를 하나씩
     result = app.invoke({"question": question})   # 처음 메모장에는 question 만
     print("[" + result["category"] + "]", question)
     print("   →", result["answer"])

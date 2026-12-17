@@ -16,11 +16,11 @@ chain = template | get_llm() | StrOutputParser()   # Part 03 에서 만든 체�
 
 # ① invoke : 답이 다 만들어져야 한꺼번에 받아요
 start = time.time()                           # 시작 시각
-answer = chain.invoke({"topic": "인공지능"})
+answer = chain.invoke({"topic": "인공지능"})  # ① 답이 다 만들어질 때까지 기다려요
 print("[invoke] 첫 글자가 보이기까지:", round(time.time() - start, 1), "초")   # 지금 - 시작 = 걸린 초
 
 # ② stream : 첫 조각이 오자마자 보여 줄 수 있어요
-start = time.time()
+start = time.time()                           # ② 시작 시각 다시 적기
 first = True                                  # 아직 첫 조각을 안 받았다는 표시
 for piece in chain.stream({"topic": "인공지능"}):   # 조각을 받기만 해요 (시간만 재려고 출력은 안 해요)
     if first:                                 # 첫 조각일 때만

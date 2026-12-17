@@ -26,10 +26,10 @@ def load_pdf(path):
     docs = []                                 # 쪽마다 만든 Document 를 모을 목록
     page_number = 0                           # 쪽 번호 (1부터 세려고 0 에서 시작)
     for page in reader.pages:                 # 쪽을 하나씩
-        page_number = page_number + 1
+        page_number = page_number + 1         # 1쪽, 2쪽 … 으로 세기
         doc = Document(page_content=page.extract_text(),                       # 그 쪽의 글자
                        metadata={"source": os.path.basename(path), "page": page_number})   # 꼬리표
-        docs.append(doc)
+        docs.append(doc)                      # 목록에 모으기
     return docs
 
 
@@ -48,7 +48,7 @@ def load_store():
 
 def make_context(docs):
     """찾은 조각들을 [쪽 번호] 를 붙여 한 덩어리 글로 만들어요. (ex05)"""
-    context = ""
+    context = ""                              # 자료를 모을 빈 글
     for doc in docs:                          # 예: "[2쪽] 연차는 1년에 15일 …"
         context = context + "[" + str(doc.metadata["page"]) + "쪽] " + doc.page_content + "\n\n"
     return context
@@ -56,9 +56,9 @@ def make_context(docs):
 
 def page_list(docs):
     """찾은 조각들의 쪽 번호를 겹치지 않게 모아요. 예: ["2쪽", "3쪽"]"""
-    pages = []
-    for doc in docs:
-        label = str(doc.metadata["page"]) + "쪽"
+    pages = []                                # 쪽 번호를 모을 목록
+    for doc in docs:                          # 찾은 조각마다
+        label = str(doc.metadata["page"]) + "쪽"  # 예: "3쪽"
         if label not in pages:                # 같은 쪽이 두 번 나와도 한 번만
             pages.append(label)
     return pages
