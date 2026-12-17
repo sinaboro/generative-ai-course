@@ -6,7 +6,7 @@ from common import BASE_URL, get_llm            # AI 를 만드는 함수 · .en
 
 models = ["openai/gpt-4o-mini", "anthropic/claude-haiku-5.5", "google/gemini-3.5-flash-lite"]
 if "openai.com" in BASE_URL:                    # OpenAI 키라면 다른 회사 모델은 못 불러요
-    models = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1-nano"]   # → OpenAI 모델끼리 비교
+    models = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-5.4-mini"]   # → OpenAI 모델끼리 비교
 question = "AI 가 사람의 일자리를 모두 대신할까? 한 문장으로 의견을 말해 줘."
 
 for model_name in models:                       # 모델을 하나씩
