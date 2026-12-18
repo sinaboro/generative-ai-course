@@ -11,7 +11,7 @@ questions = [
     "내일 회의실 예약 현황 알려 줘.",                                  # list_bookings
     "회사 주차장은 몇 층이에요?",                                      # 안내서에 없음
 ]
-for text in questions:
+for text in questions:                        # 질문을 하나씩
     reply, tools_used = answer("김민지", text)   # (답, 쓴 도구 목록) 두 개를 받아요
     print("🙋", text)
     print("🤖", reply)

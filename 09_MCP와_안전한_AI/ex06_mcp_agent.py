@@ -25,12 +25,12 @@ questions = [                                      # today · add_memo · list_m
     "'금요일 3시 팀 회의' 를 메모해 줘.",
     "지금까지 메모를 모두 보여 줘.",
 ]
-for text in questions:
+for text in questions:                        # 질문을 하나씩
     result = agent.invoke({"messages": [{"role": "user", "content": text}]}, config)
     new_messages = []                         # ③ 이번 질문부터 생긴 메시지만 모아요
     for message in result["messages"]:        # 앞 대화까지 모두 들어 있어서
         if message.type == "human":           # 사람 질문이 나올 때마다 처음부터 다시 모으면
             new_messages = []                 # 마지막에는 이번 질문 뒤의 메시지만 남아요
         new_messages.append(message)
-    show_steps(new_messages)
+    show_steps(new_messages)                  # 도구를 쓴 과정 보기
     print("-" * 40)                           # 구분선

@@ -40,12 +40,12 @@ for kind, question, expected in tests:        # ②
     if kind in ["규정", "계산"] and not searched:   # 규정 질문인데 안내서를 안 찾았다면 운 좋게 맞힌 것
         mark = "X"
         grade.reason = "안내서를 검색하지 않고 답했어요 (근거 없음). " + grade.reason
-    elif grade.correct:
-        mark = "O"
+    elif grade.correct:                       # 검색했고 뜻이 맞으면
+        mark = "O"                            # 맞음
     else:
-        mark = "X"
-    if mark == "O":
-        passed = passed + 1
+        mark = "X"                            # 틀림
+    if mark == "O":                           # 맞았으면
+        passed = passed + 1                   # 통과 1 늘리기
     print(mark, "[" + kind + "]", question[:28])    # [:28] = 앞 28글자만 (줄이 너무 길지 않게)
     print("     답:", reply.replace("\n", " ")[:90])
     print("     도구:", tools_used, "| 채점:", grade.reason[:60])

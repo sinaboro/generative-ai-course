@@ -25,7 +25,7 @@ def guarded_ask(question):
     answer = llm.invoke(question)             # 모두 통과했을 때만 AI 에게
     usage["calls"] = usage["calls"] + 1       # 쓴 양 기록
     usage["tokens"] = usage["tokens"] + answer.usage_metadata["total_tokens"]
-    return answer.content
+    return answer.content                     # AI 답 글자
 
 
 questions = ["1 더하기 1은? 숫자만", "하늘은 왜 파래? 한 문장", "가" * 400, "고양이 울음소리는? 한 낱말", "마지막 질문"]

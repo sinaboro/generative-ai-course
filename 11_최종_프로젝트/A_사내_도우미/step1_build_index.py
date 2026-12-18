@@ -15,17 +15,17 @@ STORE_PATH = "data/handbook_store.json"       # 만들 저장소 파일 (tools.p
 
 # ① 읽기: 쪽마다 Document (꼬리표에 쪽 번호)
 docs = []
-page_number = 0
-for page in PdfReader(PDF_PATH).pages:
-    page_number = page_number + 1
-    docs.append(Document(page_content=page.extract_text(),
+page_number = 0                               # 쪽 번호 (1부터)
+for page in PdfReader(PDF_PATH).pages:        # 쪽을 하나씩
+    page_number = page_number + 1             # 쪽 번호 1 늘리기
+    docs.append(Document(page_content=page.extract_text(),   # 글 + 꼬리표
                          metadata={"source": os.path.basename(PDF_PATH), "page": page_number}))
 
 # ② 나누기: Part 07 품질 점검에서 가장 좋았던 300 글자 / 겹침 50
 splitter = RecursiveCharacterTextSplitter(chunk_size=300, chunk_overlap=50)
-chunks = splitter.split_documents(docs)
+chunks = splitter.split_documents(docs)       # 쪽 → 조각들
 
 # ③ 저장소 만들기 → ④ 파일로 저장
 store = InMemoryVectorStore.from_documents(chunks, get_embeddings())
-store.dump(STORE_PATH)
+store.dump(STORE_PATH)                        # 파일로 저장
 print("쪽", len(docs), "개 → 조각", len(chunks), "개 → 저장:", STORE_PATH)

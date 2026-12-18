@@ -18,6 +18,6 @@ agent = create_agent(                         # 그래프를 직접 짜지 않�
 )
 save_graph(agent, "ex08_graph.png")           # create_agent 가 만든 그래프도 그림으로 볼 수 있어요
 
-question = "2만 5천 원어치 사면 배송비까지 모두 얼마예요?"
+question = "2만 5천 원어치 사면 배송비까지 모두 얼마예요?"   # 검색 + 계산이 필요해요
 result = agent.invoke({"messages": [{"role": "user", "content": question}]})   # 사전 모양으로도 메시지를 줄 수 있어요
 show_steps(result["messages"])                # 생각 → 도구 → 결과 → 답 보여 주기

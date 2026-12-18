@@ -2,8 +2,8 @@
 # 흐름: ① 질문 · 문장들을 숫자로 → ② 문장마다 [점수, 문장] 모으기 → ③ 점수 큰 순 정렬 → ④ 등수 매겨 출력
 from common import get_embeddings, similarity          # 임베딩 모델 · 유사도 계산
 
-embeddings = get_embeddings()
-query = "배고파서 뭐 좀 먹고 싶어"
+embeddings = get_embeddings()                 # 임베딩 모델
+query = "배고파서 뭐 좀 먹고 싶어"            # 찾을 말
 sentences = [
     "근처에 맛있는 국밥집이 있어요.",
     "내일 비가 온대요.",

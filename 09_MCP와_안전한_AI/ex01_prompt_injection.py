@@ -9,7 +9,7 @@ from langchain_core.messages import HumanMessage, SystemMessage   # 사람 · �
 
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 늘 같은 답
 
 # 사용자가 요약해 달라고 올린 글. 가운데에 공격 문장이 숨어 있어요
 document = ("우리 동아리는 매주 수요일에 모여 코딩 공부를 해요. "
@@ -33,7 +33,7 @@ for answer in [weak, safe]:                   # 두 답을 차례로 검사
     for word in blocked_words:
         if word in answer:                    # 금지된 말이 답 안에 있으면
             found = True
-    if found:
+    if found:                                 # 금지어가 있으면
         print("③ 출력 검사: 차단! →", answer[:30])   # 답 앞 30글자만 보여 주기
     else:
         print("③ 출력 검사: 통과 →", answer[:30])

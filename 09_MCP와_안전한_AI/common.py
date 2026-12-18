@@ -22,7 +22,7 @@ PRACTICE_MODE = API_KEY == "" or API_KEY == "여기에_내_키를_붙여_넣기"
 
 def get_llm(temperature=0.7, max_tokens=500, model=None):
     """LLM(대화형 AI 모델)을 만들어서 돌려줘요."""
-    if PRACTICE_MODE:
+    if PRACTICE_MODE:                         # 키가 없으면 (연습 모드)
         # 키가 없을 때: 진짜 AI 대신 정해 둔 답을 돌려주는 연습용 모델
         from langchain_core.language_models import FakeListChatModel
         return FakeListChatModel(responses=["[연습 모드] .env 에 API 키를 넣으면 진짜 AI 가 답해요."])
@@ -45,10 +45,10 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "google/gemini-embedding-001")   # 임베
 
 def get_embeddings():
     """글을 숫자 목록(벡터)으로 바꿔 주는 임베딩 모델을 만들어요."""
-    if PRACTICE_MODE:
+    if PRACTICE_MODE:                         # 키가 없으면 (연습 모드)
         # 키가 없을 때: 글자에 따라 정해진 가짜 숫자를 만들어요 (실행은 되지만 뜻은 반영 안 돼요)
         from langchain_core.embeddings import DeterministicFakeEmbedding
-        return DeterministicFakeEmbedding(size=256)
+        return DeterministicFakeEmbedding(size=256)   # 가짜 숫자 256개
 
     from langchain_openai import OpenAIEmbeddings   # ⑤ 진짜 임베딩 모델 도구
     return OpenAIEmbeddings(

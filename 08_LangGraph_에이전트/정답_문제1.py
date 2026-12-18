@@ -18,7 +18,7 @@ from graph_image import save_graph            # 그래프 그림 저장 도우�
 llm = get_llm(temperature=0)                  # 분류는 정답이 있는 일이라 온도 0
 
 
-class Category(BaseModel):
+class Category(BaseModel):                    # 분류 결과 모양
     category: Literal["환불", "배송", "칭찬", "기타"]      # ① 분류에 칭찬 추가
 
 
@@ -46,38 +46,38 @@ def delivery(state: State):                   # 배송 담당: AI 없이 정해�
 
 def praise(state: State):                    # ② 칭찬 노드: AI 가 감사 인사를 써요
     answer = llm.invoke("고객의 칭찬에 고객센터로서 감사 인사를 한 문장으로 써: " + state["question"])
-    return {"answer": "감사 담당: " + answer.content}
+    return {"answer": "감사 담당: " + answer.content}   # 메모장의 answer 칸에
 
 
 def other(state: State):                      # 기타: AI 상담원이 답해요
     answer = llm.invoke("고객센터 상담원으로서 친절하게 한 문장으로 답해: " + state["question"])
-    return {"answer": "상담원: " + answer.content}
+    return {"answer": "상담원: " + answer.content}   # 메모장의 answer 칸에
 
 
 def route(state: State):                      # 갈림길 표지판
     if state["category"] == "환불":
-        return "refund"
-    if state["category"] == "배송":
-        return "delivery"
+        return "refund"                       # 환불 노드로
+    if state["category"] == "배송":           # 배송이면
+        return "delivery"                     # 배송 노드로
     if state["category"] == "칭찬":            # ③ 갈림길에 칭찬 추가
         return "praise"
-    return "other"
+    return "other"                            # 나머지는 모두
 
 
 graph = StateGraph(State)                     # 그래프 설계도
 graph.add_node("classify", classify)
-graph.add_node("refund", refund)
-graph.add_node("delivery", delivery)
-graph.add_node("praise", praise)
-graph.add_node("other", other)
+graph.add_node("refund", refund)              # (노드 이름, 함수)
+graph.add_node("delivery", delivery)          # (노드 이름, 함수)
+graph.add_node("praise", praise)              # ③ 칭찬 노드
+graph.add_node("other", other)                # (노드 이름, 함수)
 graph.add_edge(START, "classify")             # 시작 → 분류
 graph.add_conditional_edges("classify", route,
                             ["refund", "delivery", "praise", "other"])   # 갈 수 있는 노드에 praise 도 추가
 graph.add_edge("refund", END)
-graph.add_edge("delivery", END)
+graph.add_edge("delivery", END)               # 끝으로
 graph.add_edge("praise", END)                 # ④ 칭찬 노드도 끝으로
 graph.add_edge("other", END)
-app = graph.compile()
+app = graph.compile()                         # 완성
 save_graph(app, "정답_문제1_graph.png")        # 갈림길 4개짜리 그림
 
 questions = [                                      # 칭찬 · 환불 · 칭찬(돌려 말한 칭찬)
@@ -85,7 +85,7 @@ questions = [                                      # 칭찬 · 환불 · 칭찬(
     "환불 신청은 어떻게 해요?",
     "포장이 예뻐서 선물하기 좋았어요",
 ]
-for question in questions:
+for question in questions:                    # 질문을 하나씩
     result = app.invoke({"question": question})   # 처음 메모장에는 question 만
     print("[" + result["category"] + "]", question)   # [분류] 문의
     print("   →", result["answer"])

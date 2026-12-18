@@ -51,7 +51,7 @@ def make_context(docs):
     context = ""                              # 자료를 모을 빈 글
     for doc in docs:                          # 예: "[2쪽] 연차는 1년에 15일 …"
         context = context + "[" + str(doc.metadata["page"]) + "쪽] " + doc.page_content + "\n\n"
-    return context
+    return context                            # 모두 이은 글
 
 
 def page_list(docs):
@@ -61,7 +61,7 @@ def page_list(docs):
         label = str(doc.metadata["page"]) + "쪽"  # 예: "3쪽"
         if label not in pages:                # 같은 쪽이 두 번 나와도 한 번만
             pages.append(label)
-    return pages
+    return pages                              # 예: ["2쪽", "3쪽"]
 
 
 # 문서 챗봇의 규칙: 자료로만 답하고 (출처: N쪽) 을 붙이기, 모르면 인사팀 안내

@@ -4,7 +4,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage   # �
 
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 늘 같은 답
 history = [SystemMessage("너는 친구 같은 챗봇이야. 한 문장으로 짧게 답해.")]   # 대화 기록 (규칙부터)
 
 my_messages = ["내 이름은 민지야.", "나는 고양이를 좋아해.", "내 이름이 뭐였지? 내가 좋아하는 동물은?"]

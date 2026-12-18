@@ -59,7 +59,7 @@ def list_mcp_tools(server_file):
 
 def call_mcp_tool(server_file, name, args):
     """MCP 서버를 켜서 도구 하나를 실행하고 결과 글자를 돌려줘요."""
-    return asyncio.run(_call(server_file, name, args))
+    return asyncio.run(_call(server_file, name, args))   # async 를 여기서 실행
 
 
 def _to_langchain(server_file, mcp_tool):
@@ -74,7 +74,7 @@ def _to_langchain(server_file, mcp_tool):
 def make_langchain_tools(server_file, only=None):
     """MCP 서버의 도구를 LangChain 도구 목록으로 만들어요.
     only 에 도구 이름 목록을 주면 그 도구만 골라요 (도구가 너무 많으면 AI 가 헷갈리고 요금도 늘어요)."""
-    tools = []
+    tools = []                                # 바꾼 도구를 모을 목록
     for mcp_tool in list_mcp_tools(server_file):   # 서버의 도구를 하나씩
         if only is not None and mcp_tool.name not in only:   # 고른 목록에 없는 도구는 건너뛰기
             continue

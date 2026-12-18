@@ -47,7 +47,7 @@ def delivery(state: State):                   # 노드: 배송 담당
 
 def other(state: State):                      # 노드: 그 밖의 문의는 AI 가 답해요
     answer = llm.invoke("고객센터 상담원으로서 친절하게 한 문장으로 답해: " + state["question"])
-    return {"answer": "상담원: " + answer.content}
+    return {"answer": "상담원: " + answer.content}   # 메모장의 answer 칸에
 
 
 def route(state: State):                      # 갈림길: 다음 노드 이름을 정해요
@@ -62,14 +62,14 @@ def route(state: State):                      # 갈림길: 다음 노드 이름�
 graph = StateGraph(State)                     # 설계도
 graph.add_node("classify", classify)          # 노드 4개 등록
 graph.add_node("refund", refund)
-graph.add_node("delivery", delivery)
-graph.add_node("other", other)
+graph.add_node("delivery", delivery)          # (노드 이름, 함수)
+graph.add_node("other", other)                # (노드 이름, 함수)
 graph.add_edge(START, "classify")             # 시작하면 먼저 분류
 graph.add_conditional_edges("classify", route,   # ⭐ classify 다음은 route 함수가 정해요
                             ["refund", "delivery", "other"])   # 갈 수 있는 노드 목록 (그림에도 갈림길이 그려져요)
 graph.add_edge("refund", END)                 # 담당 노드는 모두 끝으로
 graph.add_edge("delivery", END)
-graph.add_edge("other", END)
+graph.add_edge("other", END)                  # 끝으로
 app = graph.compile()                         # 완성
 save_graph(app, "ex06_graph.png")             # 갈림길 그림 → images/ex06_graph.png
 

@@ -15,16 +15,16 @@ MEMO_FILE = os.path.join(HERE, "memos.txt")   # 그 폴더 안의 memos.txt 에 
 
 def read_memos():
     """메모 파일을 읽어 줄 목록으로 돌려줘요. 파일이 없으면 빈 목록."""
-    if not os.path.exists(MEMO_FILE):
-        return []
-    with open(MEMO_FILE, encoding="utf-8") as file:
+    if not os.path.exists(MEMO_FILE):         # 메모 파일이 없으면
+        return []                             # 빈 목록
+    with open(MEMO_FILE, encoding="utf-8") as file:   # 파일 열기
         return file.read().splitlines()      # 파일 전체 → 줄 목록
 
 
 @server.tool()                                # ⭐ ② 이 함수를 MCP 도구로 내놓아요
 def list_memos() -> list[str]:
     """저장된 메모를 모두 보여 줘요."""
-    return read_memos()
+    return read_memos()                       # 메모 목록
 
 
 @server.tool()

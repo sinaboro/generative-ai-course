@@ -16,7 +16,7 @@ docs = [Document(page_content=text, metadata={"source": "도서관_이용안내.
 
 # ② 나누기 → ③ 저장소
 chunks = split_docs(docs, chunk_size=200, chunk_overlap=40)
-store = InMemoryVectorStore.from_documents(chunks, get_embeddings())
+store = InMemoryVectorStore.from_documents(chunks, get_embeddings())   # 조각 → 저장소
 print("조각 수:", len(chunks))
 
 # ④ 도서관에 맞는 프롬프트 (doc_tools 의 RAG_TEMPLATE 은 새싹전자용이라 새로 만들어요)
@@ -29,14 +29,14 @@ template = ChatPromptTemplate.from_template("""너는 새싹 도서관 안내 �
 
 [질문]
 {question}""")
-chain = template | get_llm(temperature=0) | StrOutputParser()
+chain = template | get_llm(temperature=0) | StrOutputParser()   # 틀 → AI → 글자
 
 questions = [                                      # 물어볼 질문 3개 (세 번째는 안내문에 없는 질문)
     "새 책은 며칠 빌릴 수 있어?",
     "월요일에 가도 돼?",
     "도서관에 주차할 수 있어?",
 ]
-for question in questions:
+for question in questions:                    # 질문을 하나씩
     found = store.similarity_search(question, k=2)              # ⑤ 비슷한 조각 2개
     print("질문:", question)
     print("답:", chain.invoke({"context": make_context(found), "question": question}))

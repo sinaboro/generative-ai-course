@@ -8,7 +8,7 @@ server = MCPServer("text-tools")              # 서버 이름
 @server.tool()                                # 도구 1
 def count_chars(text: str) -> int:
     """글자 수를 세요 (빈칸 포함)."""
-    return len(text)
+    return len(text)                          # 빈칸까지 센 글자 수
 
 
 @server.tool()                                # 도구 2

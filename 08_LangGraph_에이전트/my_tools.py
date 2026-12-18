@@ -30,7 +30,7 @@ def exchange_rate(currency: str) -> str:
     code = currency.upper()                   # "usd" 로 와도 "USD" 로 (대문자로 바꾸기)
     if code not in rates:                     # 모르는 통화면
         return "모르는 통화예요: " + currency
-    return "1 " + code + " = " + str(rates[code]) + "원"
+    return "1 " + code + " = " + str(rates[code]) + "원"   # 예: 1 USD = 1400원
 
 
 saved = {}                                    # 처음 쓸 때 한 번만 만든 FAQ 저장소를 넣어 둘 사전
@@ -45,7 +45,7 @@ def search_faq(question: str) -> str:
     result = ""                               # 찾은 글을 모을 빈 글
     for doc in found:                         # 찾은 글을 줄마다 이어 붙여 하나의 글로
         result = result + doc.page_content + "\n"
-    return result
+    return result                             # 모은 결과 글
 
 
 def show_steps(messages):

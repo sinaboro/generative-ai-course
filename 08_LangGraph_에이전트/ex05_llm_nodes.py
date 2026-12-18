@@ -14,7 +14,7 @@ from graph_image import save_graph            # 그래프 그림 저장 도우�
 llm = get_llm(temperature=0)                  # 요약 · 번역이 흔들리지 않게 온도 0
 
 
-class State(TypedDict):
+class State(TypedDict):                       # 노드들이 함께 보는 메모장
     text: str        # 처음 글
     summary: str     # 요약 노드가 채우는 칸
     english: str     # 번역 노드가 채우는 칸
@@ -27,7 +27,7 @@ def summarize(state: State):                  # 노드 1: 요약
 
 def translate(state: State):                  # 노드 2: 번역 (노드 1 이 채운 summary 를 읽어요)
     answer = llm.invoke("다음 문장을 영어로 번역해. 번역문만 써: " + state["summary"])
-    return {"english": answer.content}
+    return {"english": answer.content}        # 메모장의 english 칸에
 
 
 graph = StateGraph(State)                     # 설계도

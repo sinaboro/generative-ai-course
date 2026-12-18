@@ -15,7 +15,7 @@ from ultralytics import YOLO                  # YOLO
 
 from common import get_llm                    # AI 를 만드는 함수
 
-app = FastAPI()
+app = FastAPI()                               # 웹 서버(앱) 만들기
 model = YOLO("yolov8n.pt")                    # 서버가 켜질 때 한 번만 준비
 
 
@@ -24,12 +24,12 @@ class Report(BaseModel):                      # step2 와 같은 리포트 모�
     safety_notes: list[str] = Field(description="보행자 안전을 위해 주의할 점 2 ~ 3개")
 
 
-reporter = get_llm(temperature=0).with_structured_output(Report)
+reporter = get_llm(temperature=0).with_structured_output(Report)   # Report 모양으로만
 
 
 @app.get("/")                                 # 화면 보내기
 def home():
-    return FileResponse("static/index.html")
+    return FileResponse("static/index.html")  # HTML 파일을 그대로
 
 
 @app.get("/result.jpg")                       # 상자를 그린 사진 보내기
@@ -46,8 +46,8 @@ def analyze(file: UploadFile):               # 화면에서 올린 사진 파일
     counts = {}
     for box in result.boxes:                  #    확신 0.5 이상만 종류별로 세기
         if float(box.conf) >= 0.5:
-            name = result.names[int(box.cls)]
-            counts[name] = counts.get(name, 0) + 1
+            name = result.names[int(box.cls)] # 종류 이름 (영어)
+            counts[name] = counts.get(name, 0) + 1   # 종류별로 1 늘리기
     report = reporter.invoke("거리 사진을 YOLO 로 분석한 결과야. 물체 종류(영어)와 개수: " + str(counts) +   # ③ LLM
                              "\n이 숫자에 있는 것만 근거로 한국어 리포트를 써. 숫자에 없는 물체는 지어내지 마. "
                              "summary 는 장면을 30자 안팎의 한 문장으로, safety_notes 는 이 거리를 걷는 사람이 조심할 점만 써 (AI 모델 이야기는 쓰지 마).")

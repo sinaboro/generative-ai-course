@@ -12,7 +12,7 @@ from pydantic import BaseModel                              # 받을 데이터�
 
 from common import get_llm                                  # AI 를 만드는 함수
 
-app = FastAPI()
+app = FastAPI()                               # 웹 서버(앱) 만들기
 
 template = ChatPromptTemplate.from_messages([                # ① 상담원 규칙 + 손님 말
     ("system", "너는 친절한 상담원이야. 세 문장 이내로 답해."),

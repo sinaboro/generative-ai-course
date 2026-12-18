@@ -21,7 +21,7 @@ PRACTICE_MODE = API_KEY == "" or API_KEY == "여기에_내_키를_붙여_넣기"
 
 def get_llm(temperature=0.7, max_tokens=500, model=None):
     """LLM(대화형 AI 모델)을 만들어서 돌려줘요."""
-    if PRACTICE_MODE:
+    if PRACTICE_MODE:                         # 키가 없으면 (연습 모드)
         # 키가 없을 때: 진짜 AI 대신 정해 둔 답을 돌려주는 연습용 모델
         from langchain_core.language_models import FakeListChatModel
         return FakeListChatModel(responses=["[연습 모드] .env 에 API 키를 넣으면 진짜 AI 가 답해요."])

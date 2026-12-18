@@ -9,7 +9,7 @@ from pydantic import BaseModel                              # 받을 데이터 �
 
 from common import get_llm                                  # AI 를 만드는 함수
 
-app = FastAPI()
+app = FastAPI()                               # 웹 서버(앱) 만들기
 template = ChatPromptTemplate.from_template("다음 글을 {language}로 자연스럽게 번역해. 번역문만 써.\n\n{text}")
 chain = template | get_llm(temperature=0) | StrOutputParser()   # ① 빈칸 두 개짜리 체인
 

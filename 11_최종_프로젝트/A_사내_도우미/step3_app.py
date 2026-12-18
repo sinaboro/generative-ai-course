@@ -8,22 +8,22 @@ from pydantic import BaseModel                # 받을 데이터 모양
 
 from assistant import answer                  # 사내 도우미 함수
 
-app = FastAPI()
+app = FastAPI()                               # 웹 서버(앱) 만들기
 
 
-class ChatRequest(BaseModel):
+class ChatRequest(BaseModel):                 # 받을 데이터 모양
     user_id: str                  # 누가 묻는지 (사람마다 대화를 따로 기억해요)
     message: str
 
 
 @app.get("/")                     # 채팅 화면 보내기
 def home():
-    return FileResponse("static/index.html")
+    return FileResponse("static/index.html")  # HTML 파일을 그대로
 
 
 @app.post("/chat")                # 질문 받기
 def chat(request: ChatRequest):
-    reply, tools_used = answer(request.user_id, request.message)
+    reply, tools_used = answer(request.user_id, request.message)   # 답 + 쓴 도구
     return {"answer": reply, "tools": tools_used}   # 화면이 답과 🔧 도구 표를 보여 줘요
 
 

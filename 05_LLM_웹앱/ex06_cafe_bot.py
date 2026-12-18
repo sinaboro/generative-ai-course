@@ -14,8 +14,8 @@ from pydantic import BaseModel                              # 받을 데이터 �
 
 from common import get_llm                                  # AI 를 만드는 함수
 
-app = FastAPI()
-llm = get_llm(temperature=0.3, max_tokens=300)
+app = FastAPI()                               # 웹 서버(앱) 만들기
+llm = get_llm(temperature=0.3, max_tokens=300)   # 주문 도우미 AI
 
 # 서비스의 성격을 정하는 system 메시지 (사용자에게는 보이지 않아요)
 CAFE_RULES = """너는 '새싹 카페' 의 주문 도우미야. 손님에게 존댓말로 두세 문장 이내로 답해.
@@ -23,18 +23,18 @@ CAFE_RULES = """너는 '새싹 카페' 의 주문 도우미야. 손님에게 존
 메뉴에 없는 것은 없다고 말하고, 주문이 끝나면 주문 내용과 합계 금액을 알려 줘."""
 
 
-class ChatRequest(BaseModel):
+class ChatRequest(BaseModel):                 # 받을 데이터 모양
     message: str                  # 이번에 손님이 한 말
     history: list[dict] = []      # 지금까지의 대화 [{"role": "human" 또는 "ai", "text": "..."}]
 
 
 @app.get("/")                     # 주문 화면 보내기
 def home():
-    return FileResponse("static/ex06_cafe.html")
+    return FileResponse("static/ex06_cafe.html")   # HTML 파일을 그대로
 
 
 @app.post("/chat")
-def chat(request: ChatRequest):
+def chat(request: ChatRequest):               # 손님 말이 오면 실행
     messages = [SystemMessage(CAFE_RULES)]          # ① 규칙부터
     for turn in request.history:                    # ② 화면이 보내 준 지난 대화를 메시지로
         if turn["role"] == "human":                 #    손님이 한 말이면

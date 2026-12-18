@@ -14,21 +14,21 @@ from pydantic import BaseModel                              # 받을 데이터 �
 
 from common import get_llm                                  # AI 를 만드는 함수
 
-app = FastAPI()
-template = ChatPromptTemplate.from_messages([
+app = FastAPI()                               # 웹 서버(앱) 만들기
+template = ChatPromptTemplate.from_messages([ # 상담원 규칙 + 손님 말
     ("system", "너는 친절한 상담원이야. 다섯 문장 이내로 답해."),
     ("human", "{message}"),
 ])
-chain = template | get_llm(temperature=0.3) | StrOutputParser()
+chain = template | get_llm(temperature=0.3) | StrOutputParser()   # 틀 → AI → 글자
 
 
-class ChatRequest(BaseModel):
+class ChatRequest(BaseModel):                 # 받을 모양: {"message": "..."}
     message: str
 
 
 @app.get("/")                     # ① 화면 보내기
 def home():
-    return FileResponse("static/ex05_stream.html")
+    return FileResponse("static/ex05_stream.html")   # HTML 파일을 그대로
 
 
 @app.post("/chat-stream")         # ② 스트리밍으로 답하는 주소

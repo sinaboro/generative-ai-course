@@ -14,7 +14,7 @@ from pydantic import BaseModel                              # 받을 데이터 �
 
 from common import get_llm                                  # AI 를 만드는 함수
 
-app = FastAPI()
+app = FastAPI()                               # 웹 서버(앱) 만들기
 template = ChatPromptTemplate.from_messages([                # 상담원 규칙 + 손님 말
     ("system", "너는 친절한 상담원이야. 세 문장 이내로 답해."),
     ("human", "{message}"),
@@ -28,7 +28,7 @@ class ChatRequest(BaseModel):     # 화면이 보내는 데이터 모양: {"mess
 
 @app.get("/")                     # ① 주소 "/" → 채팅 화면(HTML 파일)을 보내 줘요
 def home():
-    return FileResponse("static/ex04_chat.html")
+    return FileResponse("static/ex04_chat.html")   # HTML 파일을 그대로
 
 
 @app.post("/chat")                # ② 화면의 JavaScript 가 질문을 보내는 곳

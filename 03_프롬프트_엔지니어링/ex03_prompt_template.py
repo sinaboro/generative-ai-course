@@ -4,7 +4,7 @@ from langchain_core.prompts import ChatPromptTemplate   # 질문 틀 도구
 
 from common import get_llm                    # AI 를 만드는 함수
 
-llm = get_llm(temperature=0)
+llm = get_llm(temperature=0)                  # 늘 같은 답
 template = ChatPromptTemplate.from_template("{topic} 을(를) {who} 도 알 수 있게 한 문장으로 설명해 줘.")   # ① 틀
 
 prompt = template.invoke({"topic": "인공지능", "who": "초등학생"})   # ② 빈칸 이름: 넣을 값

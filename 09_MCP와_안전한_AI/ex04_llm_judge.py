@@ -32,13 +32,13 @@ for question, reference, answer, keyword in cases:   # ② 네 칸을 네 변수
     if keyword in answer:                     # 낱말 검사
         keyword_result = "O"
     else:
-        keyword_result = "X"
+        keyword_result = "X"                  # 말이 없으면 X
     prompt = ("질문: " + question + "\n모범 답안: " + reference + "\n챗봇 답: " + answer +
               "\n챗봇 답이 모범 답안과 뜻이 같은지 채점해.")   # 채점에 필요한 세 가지를 한 글로 (\n = 줄바꿈)
     grade = judge.invoke(prompt)              # AI 채점 → Grade 객체 (grade.correct · grade.reason)
     if grade.correct:
-        judge_result = "O"
+        judge_result = "O"                    # 뜻이 같으면 O
     else:
-        judge_result = "X"
+        judge_result = "X"                    # 다르면 X
     print("질문:", question)
     print("   낱말 검사:", keyword_result, "| AI 채점:", judge_result, "-", grade.reason)

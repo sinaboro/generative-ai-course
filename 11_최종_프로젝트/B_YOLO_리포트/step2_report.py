@@ -20,11 +20,11 @@ def detect(image_path):
     """YOLO 로 물체를 찾아 종류별 개수 사전을 돌려줘요 (확신 0.5 이상만)."""
     result = YOLO("yolov8n.pt")(image_path, verbose=False)[0]   # 모델 만들기 + 찾기 + 첫 사진 결과를 한 줄에
     counts = {}
-    for box in result.boxes:
+    for box in result.boxes:                  # 찾은 상자를 하나씩
         if float(box.conf) >= 0.5:            # 확신이 낮은 것은 빼요 (잘못 찾았을 수 있어서)
             name = result.names[int(box.cls)]
-            counts[name] = counts.get(name, 0) + 1
-    return counts
+            counts[name] = counts.get(name, 0) + 1   # 종류별로 1 늘리기
+    return counts                             # 예: {"person": 4}
 
 
 counts = detect("https://ultralytics.com/images/bus.jpg")   # ② step1 과 같은 예시 사진
