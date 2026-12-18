@@ -9,9 +9,11 @@ venv/
 vector_store*.json
 # Part 09 MCP 메모 서버가 만드는 파일
 memos.txt
-# Part 10 실행하면 생기는 파일들
+# Part 11 실행하면 생기는 파일들
 *_store.json
 bookings.txt
 *.pt
-10_최종_프로젝트/B_YOLO_리포트/bus.jpg
-10_최종_프로젝트/B_YOLO_리포트/images/*.jpg
+11_최종_프로젝트/B_YOLO_리포트/bus.jpg
+11_최종_프로젝트/B_YOLO_리포트/images/*.jpg
+# Part 10 ex06 · ex07 · 정답_문제2 가 만드는 소리 파일 (각자 만들어 들어요)
+10_멀티모달_이미지와_음성/audio/*.mp3
